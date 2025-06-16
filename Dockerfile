@@ -6,7 +6,7 @@ WORKDIR /usr/src/app
 COPY . .
 
 # Build for release
-RUN cargo build --release
+RUN cargo build --release --verbose
 
 # ---- Final Stage ----
 # Use a slim base image
