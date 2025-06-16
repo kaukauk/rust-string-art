@@ -1,15 +1,7 @@
 pipeline {
     agent any
-    options {
-        skipDefaultCheckout()
-    }
     
     stages {
-        stage('Checkout') {
-            steps {
-                checkout scm
-            }
-        }
         stage('Build') {
             steps {
                 sh 'docker build -t rust-string-art:latest .'
