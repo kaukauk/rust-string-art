@@ -27,9 +27,5 @@ COPY --from=builder /usr/src/app/target/release/string_art .
 
 # Copy data files from the build context
 COPY data.txt .
-<<<<<<< HEAD
-COPY pattern.txt . 
-=======
 COPY pattern.txt .
 
->>>>>>> test
