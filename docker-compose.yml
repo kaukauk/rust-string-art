@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: rust-string-art:latest
+    container_name: rust-string-art-container
+    volumes:
+      - ./images/input:/app/images/input
+      - ./images/output:/app/images/output
+    restart: "no" 

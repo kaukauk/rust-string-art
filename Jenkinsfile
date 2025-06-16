@@ -1,17 +1,36 @@
 pipeline {
     agent any
-
+    
     stages {
-        stage('Build and Run Docker Container') {
+        stage('Build') {
             steps {
-                script {
-                    // Build the Docker image
-                    docker.build('rust-string-art')
-
-                    // Run the Docker container
-                    docker.image('rust-string-art').run()
-                }
+                sh 'docker-compose build'
             }
+        }
+        
+        stage('Run') {
+            steps {
+                sh 'docker-compose up -d'
+            }
+        }
+        
+        stage('Check Container Status') {
+            steps {
+                sh 'docker ps -a | grep rust-string-art-container'
+            }
+        }
+    }
+    
+    post {
+        always {
+            // Clean up after the build
+            sh 'docker-compose down || true'
+        }
+        success {
+            echo 'Build and run successful!'
+        }
+        failure {
+            echo 'Build or run failed!'
         }
     }
 } 
