@@ -28,7 +28,13 @@ pipeline {
         }
         success {
             echo 'Build and run successful!'
-            archiveArtifacts artifacts: 'target/release/string_art', followSymlinks: false
+            sh '''
+                mkdir -p artifacts
+                ID=$(docker create rust-string-art:latest)
+                docker cp $ID:/app/string_art ./artifacts/string_art
+                docker rm -v $ID
+            '''
+            archiveArtifacts artifacts: 'artifacts/string_art', followSymlinks: false
         }
         failure {
             echo 'Build or run failed!'

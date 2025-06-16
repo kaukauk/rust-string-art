@@ -16,6 +16,7 @@ FROM debian:bookworm-slim
 # Install runtime dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
+    fontconfig \
     && rm -rf /var/lib/apt/lists/*
 
 # Create directory for images and set app as working directory
