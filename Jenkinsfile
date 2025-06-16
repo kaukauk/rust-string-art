@@ -4,33 +4,17 @@ pipeline {
     stages {
         stage('Build') {
             steps {
-                sh 'docker-compose build'
-            }
-        }
-        
-        stage('Run') {
-            steps {
-                sh 'docker-compose up -d'
-            }
-        }
-        
-        stage('Check Container Status') {
-            steps {
-                sh 'docker ps -a | grep rust-string-art-container'
+                sh 'docker build -t rust-string-art:latest .'
             }
         }
     }
     
     post {
-        always {
-            // Clean up after the build
-            sh 'docker-compose down || true'
-        }
         success {
-            echo 'Build and run successful!'
+            echo 'Build successful!'
         }
         failure {
-            echo 'Build or run failed!'
+            echo 'Build failed!'
         }
     }
 } 
