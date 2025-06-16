@@ -1,17 +1,4 @@
-# Use the latest official Rust image as a builder
-FROM rust:latest AS builder
-
-# Create a new working directory
-WORKDIR /app
-
-# Copy the entire project
-COPY . .
-
-# Build for release
-RUN cargo build --release
-RUN ls -la /app/target/release
-
-# The second stage of the build
+# Use a slim base image
 FROM debian:bookworm-slim
 
 # Install runtime dependencies
@@ -24,8 +11,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN mkdir -p /app/images/input /app/images/output
 WORKDIR /app
 
-# Copy the built binary from the builder stage
-COPY --from=builder /app/target/release/string_art .
+# Copy the pre-built binary from the build context
+COPY target/debug/string_art .
 
 # Copy data files from the build context
 COPY data.txt .
