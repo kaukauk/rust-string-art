@@ -23,7 +23,7 @@ RUN mkdir -p /app/images/input /app/images/output
 WORKDIR /app
 
 # Copy the pre-built binary from the build stage
-COPY --from=builder /usr/src/app/target/release/string_art .
+COPY --from=builder /usr/src/app/target/debug/string_art .
 
 # Copy data files from the build context
 COPY data.txt .
