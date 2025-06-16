@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('Build') {
             steps {
-                sh 'docker-compose build'
+                sh 'docker build -t rust-string-art:latest .'
             }
         }
         stage('Extract Artifacts') {
@@ -13,7 +13,9 @@ pipeline {
                     set -ex
                     mkdir -p artifacts
                     ID=$(docker create rust-string-art:latest)
+                    echo "Created container $ID to extract artifact"
                     docker cp $ID:/app/string_art ./artifacts/string_art
+                    echo "Artifact copied, removing container $ID"
                     docker rm -v $ID
                     echo "Contents of artifacts directory:"
                     ls -l artifacts
