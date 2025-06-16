@@ -7,20 +7,14 @@ pipeline {
                 sh 'docker build -t rust-string-art:latest .'
             }
         }
-        stage('Extract Artifacts') {
+        stage('Archive Artifact') {
             steps {
-                sh '''
-                    set -ex
-                    mkdir -p artifacts
-                    ID=$(docker create rust-string-art:latest)
-                    echo "Created container $ID to extract artifact"
-                    docker cp $ID:/app/string_art ./artifacts/string_art
-                    echo "Artifact copied, removing container $ID"
-                    docker rm -v $ID
-                    echo "Contents of artifacts directory:"
-                    ls -l artifacts
-                '''
-                archiveArtifacts artifacts: 'artifacts/string_art', followSymlinks: false
+                script {
+                    def containerId = sh(script: 'docker create rust-string-art:latest', returnStdout: true).trim()
+                    sh "docker cp ${containerId}:/app/string_art ./string_art"
+                    sh "docker rm ${containerId}"
+                }
+                archiveArtifacts artifacts: 'string_art', followSymlinks: false
             }
         }
     }
@@ -31,6 +25,10 @@ pipeline {
         }
         failure {
             echo 'Build failed!'
+        }
+        cleanup {
+            echo 'Cleaning up workspace...'
+            deleteDir() 
         }
     }
 } 
