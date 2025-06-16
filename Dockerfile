@@ -1,5 +1,5 @@
 # Use the latest official Rust image as a builder
-FROM rust:latest as builder
+FROM rust:latest AS builder
 
 # Create a new working directory
 WORKDIR /app
@@ -9,6 +9,7 @@ COPY . .
 
 # Build for release
 RUN cargo build --release
+RUN ls -la /app/target/release
 
 # The second stage of the build
 FROM debian:bookworm-slim
