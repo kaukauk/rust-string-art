@@ -28,7 +28,4 @@ COPY --from=builder /app/target/release/string_art .
 
 # Copy data files from the build context
 COPY data.txt .
-COPY pattern.txt .
-
-# Set the command to run the binary
-CMD ["./string_art"] 
+COPY pattern.txt . 
