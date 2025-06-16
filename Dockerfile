@@ -23,11 +23,11 @@ RUN mkdir -p /app/images/input /app/images/output
 WORKDIR /app
 
 # Copy the built binary from the builder stage
-COPY --from=builder /app/target/release/rust-string-art .
+COPY --from=builder /app/target/release/string_art .
 
 # Copy data files from the build context
 COPY data.txt .
 COPY pattern.txt .
 
 # Set the command to run the binary
-CMD ["./rust-string-art"] 
+CMD ["./string_art"] 
