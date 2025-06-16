@@ -1,1 +1,5 @@
+# Ignore the target directory
 /target
+
+# But don't ignore the release binary
+!/target/release/string_art

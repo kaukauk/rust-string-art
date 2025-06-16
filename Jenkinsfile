@@ -28,6 +28,7 @@ pipeline {
         }
         success {
             echo 'Build and run successful!'
+            archiveArtifacts artifacts: 'target/release/string_art', followSymlinks: false
         }
         failure {
             echo 'Build or run failed!'
