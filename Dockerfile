@@ -29,5 +29,3 @@ COPY --from=builder /app/target/release/string_art .
 COPY data.txt .
 COPY pattern.txt .
 
-# Set the command to run the binary
-CMD ["./string_art"] 
