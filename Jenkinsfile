@@ -28,8 +28,10 @@ pipeline {
         }
         cleanup {
             echo 'Cleaning up workspace...'
-            node {
-                deleteDir()
+            script {
+                node {
+                    deleteDir()
+                }
             }
         }
     }
